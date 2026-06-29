@@ -1,0 +1,64 @@
+name: Zedly
+
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: zedly
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U zedly-postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8.6.3-alpine
+    container_name: zedly-redis
+    restart: always
+    command: redis-server --requirepass redis123
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zedly-api
+    profiles:
+      - api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=database;Port=5432;Database=zedly;Username=postgres;Password=postgres"
+      ConnectionStrings__Redis: "redis:6379,password=redis123"
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    container_name: zedly-aspire-dashboard
+    restart: unless-stopped
+    profiles:
+      - observability
+    ports:
+      - "18888:18888"
+      - "18889:18889"
+      - "18890:18890"
+    environment:
+      - DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true
+
+volumes:
+  postgres_data:
+  redis_data:

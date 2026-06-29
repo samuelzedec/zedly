@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/config/">
+    <File Path="Directory.Packages.props" />
+    <File Path="Directory.Build.props" />
+    <File Path="nuget.config" />
+    <File Path="dotnet-tools.json" />
+    <File Path="global.json" />
+    <File Path="Zedly.slnx"/>
+  </Folder>
+  <Folder Name="/infra/">
+    <File Path="Dockerfile" />
+    <File Path="compose.yaml" />
+    <File Path=".dockerignore" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Zedly.Api/Zedly.Api.csproj"/>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zedly.UnitTests/Zedly.UnitTests.csproj"/>
+  </Folder>
+</Solution>
