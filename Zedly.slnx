@@ -5,17 +5,17 @@
     <File Path="nuget.config" />
     <File Path="dotnet-tools.json" />
     <File Path="global.json" />
-    <File Path="Zedly.slnx"/>
+    <File Path="Zedly.slnx" />
   </Folder>
   <Folder Name="/infra/">
+    <File Path="compose.yml" />
     <File Path="Dockerfile" />
-    <File Path="compose.yaml" />
     <File Path=".dockerignore" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Zedly.Api/Zedly.Api.csproj"/>
+    <Project Path="src/Zedly.Api/Zedly.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Zedly.UnitTests/Zedly.UnitTests.csproj"/>
+    <Project Path="tests/Zedly.UnitTests/Zedly.UnitTests.csproj" />
   </Folder>
 </Solution>
