@@ -6,9 +6,12 @@ namespace Zedly.UnitTests.Shared.Results;
 
 public sealed class ErrorTests
 {
+    private const string TestClass = nameof(Error);
+
     private readonly Faker _faker = new();
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "NotFound deve criar erro com tipo NotFound e mensagem informada.")]
     public void NotFound_DeveCriarErroComTipoNotFoundEMensagemInformada()
     {
         // Arrange
@@ -23,7 +26,8 @@ public sealed class ErrorTests
         erro.Details.ShouldBeNull();
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "BadRequest deve criar erro com tipo BadRequest e detalhes informados.")]
     public void BadRequest_DeveCriarErroComTipoBadRequestEDetalhesInformados()
     {
         // Arrange
@@ -42,7 +46,8 @@ public sealed class ErrorTests
         erro.Details.ShouldBe(detalhes);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Conflict deve criar erro com tipo Conflict e mensagem informada.")]
     public void Conflict_DeveCriarErroComTipoConflictEMensagemInformada()
     {
         // Arrange
@@ -56,7 +61,8 @@ public sealed class ErrorTests
         erro.Message.ShouldBe(mensagem);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Unauthorized deve criar erro com tipo Unauthorized e mensagem informada.")]
     public void Unauthorized_DeveCriarErroComTipoUnauthorizedEMensagemInformada()
     {
         // Arrange
@@ -70,7 +76,8 @@ public sealed class ErrorTests
         erro.Message.ShouldBe(mensagem);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Forbidden deve criar erro com tipo Forbidden e mensagem informada.")]
     public void Forbidden_DeveCriarErroComTipoForbiddenEMensagemInformada()
     {
         // Arrange
@@ -84,7 +91,8 @@ public sealed class ErrorTests
         erro.Message.ShouldBe(mensagem);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "InternalServer deve criar erro com tipo InternalServerError e mensagem informada.")]
     public void InternalServer_DeveCriarErroComTipoInternalServerErrorEMensagemInformada()
     {
         // Arrange

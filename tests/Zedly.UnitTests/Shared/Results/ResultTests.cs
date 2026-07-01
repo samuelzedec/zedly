@@ -6,9 +6,12 @@ namespace Zedly.UnitTests.Shared.Results;
 
 public sealed class ResultTests
 {
+    private const string TestClass = nameof(Result);
+
     private readonly Faker _faker = new();
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Success deve retornar resultado com sucesso, sem erro.")]
     public void Success_DeveRetornarResultadoComSucesso_SemErro()
     {
         // Act
@@ -20,7 +23,8 @@ public sealed class ResultTests
         resultado.Error.ShouldBeNull();
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Fail deve retornar resultado com falha, contendo o erro informado.")]
     public void Fail_DeveRetornarResultadoComFalha_ContendoOErroInformado()
     {
         // Arrange
@@ -35,7 +39,8 @@ public sealed class ResultTests
         resultado.Error.ShouldBe(erro);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Operador implícito deve converter erro em resultado com falha.")]
     public void OperadorImplicito_DeveConverterErroEmResultadoComFalha()
     {
         // Arrange
@@ -52,11 +57,14 @@ public sealed class ResultTests
 
 public sealed class ResultOfTTests
 {
+    private const string TestClass = nameof(Result<>);
+
     private readonly Faker _faker = new();
 
     private sealed record ValorFake(string Texto);
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Ok deve retornar resultado com sucesso, contendo o valor informado.")]
     public void Ok_DeveRetornarResultadoComSucesso_ContendoOValorInformado()
     {
         // Arrange
@@ -71,7 +79,8 @@ public sealed class ResultOfTTests
         resultado.Value.ShouldBe(valor);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Fail deve retornar resultado com falha, sem valor associado.")]
     public void Fail_DeveRetornarResultadoComFalha_SemValorAssociado()
     {
         // Arrange
@@ -86,7 +95,8 @@ public sealed class ResultOfTTests
         resultado.Value.ShouldBeNull();
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Operador implícito deve converter valor em resultado com sucesso.")]
     public void OperadorImplicito_DeveConverterValorEmResultadoComSucesso()
     {
         // Arrange
@@ -100,7 +110,8 @@ public sealed class ResultOfTTests
         resultado.Value.ShouldBe(valor);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Operador implícito deve converter erro em resultado com falha.")]
     public void OperadorImplicito_DeveConverterErroEmResultadoComFalha()
     {
         // Arrange
