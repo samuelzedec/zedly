@@ -10,6 +10,8 @@ namespace Zedly.UnitTests.Features.Links;
 
 public sealed class CreateLinkHandlerTests
 {
+    private const string TestClass = nameof(CreateLinkHandler);
+
     private readonly Faker _faker = new();
     private readonly IShortcodeCounterService _shortcodeCounterService = Substitute.For<IShortcodeCounterService>();
     private readonly IHashService _hashService = Substitute.For<IHashService>();
@@ -19,7 +21,8 @@ public sealed class CreateLinkHandlerTests
     public CreateLinkHandlerTests()
         => _handler = new CreateLinkHandler(_shortcodeCounterService, _hashService, _repository);
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve retornar um shortcode gerado quando comando for válido.")]
     public async Task Handle_DeveRetornarShortcodeGerado_QuandoComandoForValido()
     {
         // Arrange
@@ -39,7 +42,8 @@ public sealed class CreateLinkHandlerTests
         resultado.Value!.Shortcode.ShouldBe(shortcodeEsperado);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve persistir o link com a URL original e o shortcode corretos quando o comando for válido.")]
     public async Task Handle_DevePersistirLinkComUrlOriginalEShortcodeCorretos_QuandoComandoForValido()
     {
         // Arrange
@@ -60,7 +64,8 @@ public sealed class CreateLinkHandlerTests
             Arg.Any<CancellationToken>());
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve salvar as alterações no repositório quando o link for criado.")]
     public async Task Handle_DeveSalvarAlteracoesNoRepositorio_QuandoLinkForCriado()
     {
         // Arrange
@@ -76,7 +81,8 @@ public sealed class CreateLinkHandlerTests
         await _repository.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve codificar o valor retornado pelo contador quando o comando for válido.")]
     public async Task Handle_DeveCodificarOValorRetornadoPeloContador_QuandoComandoForValido()
     {
         // Arrange

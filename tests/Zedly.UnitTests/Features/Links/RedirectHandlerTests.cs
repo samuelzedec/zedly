@@ -15,6 +15,8 @@ namespace Zedly.UnitTests.Features.Links;
 
 public sealed class RedirectHandlerTests
 {
+    private const string TestClass = nameof(RedirectHandler);
+
     private readonly Faker _faker = new();
     private readonly ILinkRepository _linkRepository = Substitute.For<ILinkRepository>();
     private readonly IOutboxRepository _outboxRepository = Substitute.For<IOutboxRepository>();
@@ -40,7 +42,8 @@ public sealed class RedirectHandlerTests
             _faker.Date.RecentOffset(),
             string.Empty);
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve retornar a URL do cache quando o shortcode estiver em cache.")]
     public async Task Handle_DeveRetornarUrlDoCache_QuandoShortcodeEstiverEmCache()
     {
         // Arrange
@@ -59,7 +62,8 @@ public sealed class RedirectHandlerTests
         resultado.Value!.OriginalUrl.ShouldBe(urlEmCache);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Não deve consultar o repositório quando o shortcode estiver em cache.")]
     public async Task Handle_NaoDeveConsultarRepositorio_QuandoShortcodeEstiverEmCache()
     {
         // Arrange
@@ -76,7 +80,8 @@ public sealed class RedirectHandlerTests
         await _linkRepository.DidNotReceive().GetByShortcodeAsync(Arg.Any<string>(), Arg.Any<CancellationToken>());
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve enfileirar o click tracking com a URL do cache quando o shortcode estiver em cache.")]
     public async Task Handle_DeveEnfileirarClickTrackingComUrlDoCache_QuandoShortcodeEstiverEmCache()
     {
         // Arrange
@@ -107,7 +112,8 @@ public sealed class RedirectHandlerTests
         idEnviado.ShouldBe(outboxCriado.Id);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve retornar a URL do repositório e salvar no cache quando o shortcode não estiver em cache.")]
     public async Task Handle_DeveRetornarUrlDoRepositorioESalvarNoCache_QuandoShortcodeNaoEstiverEmCache()
     {
         // Arrange
@@ -128,7 +134,8 @@ public sealed class RedirectHandlerTests
         await _cacheService.Received(1).SetAsync(chaveDeCache, link.OriginalUrl);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve enfileirar o click tracking com a URL do repositório quando o shortcode não estiver em cache.")]
     public async Task Handle_DeveEnfileirarClickTrackingComUrlDoRepositorio_QuandoShortcodeNaoEstiverEmCache()
     {
         // Arrange
@@ -155,7 +162,8 @@ public sealed class RedirectHandlerTests
         idEnviado.ShouldBe(outboxCriado.Id);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Deve retornar NotFound quando o shortcode não existir no cache nem no repositório.")]
     public async Task Handle_DeveRetornarNotFound_QuandoShortcodeNaoExistirNoCacheNemNoRepositorio()
     {
         // Arrange
@@ -173,7 +181,8 @@ public sealed class RedirectHandlerTests
         resultado.Error!.Message.ShouldBe("Shortcode não encontrado.");
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Não deve enfileirar o click tracking quando o shortcode não for encontrado.")]
     public async Task Handle_NaoDeveEnfileirarClickTracking_QuandoShortcodeNaoForEncontrado()
     {
         // Arrange
