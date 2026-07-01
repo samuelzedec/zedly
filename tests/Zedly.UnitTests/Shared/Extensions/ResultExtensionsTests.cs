@@ -9,11 +9,14 @@ namespace Zedly.UnitTests.Shared.Extensions;
 
 public sealed class ResultExtensionsTests
 {
+    private const string TestClass = nameof(ResultExtensions);
+
     private readonly Faker _faker = new();
 
     private sealed record ValorFake(string Texto);
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "ToActionResult deve retornar NoContent quando o resultado for sucesso.")]
     public void ToActionResult_DeveRetornarNoContent_QuandoResultadoForSucesso()
     {
         // Arrange
@@ -27,7 +30,8 @@ public sealed class ResultExtensionsTests
         noContent.StatusCode.ShouldBe(StatusCodes.Status204NoContent);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "ToActionResult deve retornar Json com o status do erro quando o resultado for falha.")]
     public void ToActionResult_DeveRetornarJsonComStatusDoErro_QuandoResultadoForFalha()
     {
         // Arrange
@@ -43,7 +47,8 @@ public sealed class ResultExtensionsTests
         json.Value.ShouldBe(erro);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "ToActionResult genérico deve retornar Ok quando o resultado for sucesso e sem location URI.")]
     public void ToActionResultGenerico_DeveRetornarOk_QuandoResultadoForSucessoESemLocationUri()
     {
         // Arrange
@@ -59,7 +64,8 @@ public sealed class ResultExtensionsTests
         ok.Value.ShouldBe(valor);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "ToActionResult genérico deve retornar Created quando o resultado for sucesso e com location URI.")]
     public void ToActionResultGenerico_DeveRetornarCreated_QuandoResultadoForSucessoEComLocationUri()
     {
         // Arrange
@@ -77,7 +83,8 @@ public sealed class ResultExtensionsTests
         created.Value.ShouldBe(valor);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "ToActionResult genérico deve retornar Json com o status do erro quando o resultado for falha.")]
     public void ToActionResultGenerico_DeveRetornarJsonComStatusDoErro_QuandoResultadoForFalha()
     {
         // Arrange
@@ -93,7 +100,8 @@ public sealed class ResultExtensionsTests
         json.Value.ShouldBe(erro);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "ToActionResult genérico deve retornar Json com o status do erro quando o resultado for falha mesmo com location URI.")]
     public void ToActionResultGenerico_DeveRetornarJsonComStatusDoErro_QuandoResultadoForFalhaMesmoComLocationUri()
     {
         // Arrange
