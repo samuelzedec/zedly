@@ -16,9 +16,12 @@ public sealed record RespostaFake(string Valor);
 
 public sealed class ValidationBehaviorTests
 {
+    private const string TestClass = nameof(ValidationBehavior<,>);
+
     private readonly Faker _faker = new();
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve chamar o próximo delegate quando não existirem validators.")]
     public async Task Handle_DeveChamarProximoDelegate_QuandoNaoExistiremValidators()
     {
         // Arrange
@@ -42,7 +45,8 @@ public sealed class ValidationBehaviorTests
         resultado.ShouldBe(respostaEsperada);
     }
 
-    [Fact]
+    [Trait(TestClass, "Success")]
+    [Fact(DisplayName = "Deve chamar o próximo delegate quando a validação for bem-sucedida.")]
     public async Task Handle_DeveChamarProximoDelegate_QuandoValidacaoForBemSucedida()
     {
         // Arrange
@@ -68,7 +72,8 @@ public sealed class ValidationBehaviorTests
         resultado.ShouldBe(respostaEsperada);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Deve retornar erro BadRequest quando a validação falhar.")]
     public async Task Handle_DeveRetornarErroBadRequest_QuandoValidacaoFalhar()
     {
         // Arrange
@@ -93,7 +98,8 @@ public sealed class ValidationBehaviorTests
         resultado.Error.Details!["Valor"].ShouldContain(mensagemDeErro);
     }
 
-    [Fact]
+    [Trait(TestClass, "Failure")]
+    [Fact(DisplayName = "Deve agrupar mensagens por propriedade quando múltiplos validators falharem na mesma propriedade.")]
     public async Task Handle_DeveAgruparMensagensPorPropriedade_QuandoMultiplosValidatorsFalharemNaMesmaPropriedade()
     {
         // Arrange
